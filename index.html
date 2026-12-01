@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#07080b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.json">
+  <title>Admin Dashboard — V. S. Buvanesh Raj Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: #0f1219;
+      --surface-2: #151924;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f2eb;
+      --muted: rgba(245, 242, 235, 0.62);
+      --lime: #00F02A;
+      --blue: #3d77ff;
+      --yellow: #ffe600;
+      --coral: #ff5575;
+      --cream: #ffe9cf;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image:
+        radial-gradient(700px circle at 12% 8%, rgba(61, 119, 255, 0.13), transparent 55%),
+        radial-gradient(560px circle at 88% 18%, rgba(0, 240, 42, 0.08), transparent 55%);
+    }
+
+    /* ================= PIN LOCK GATE ================= */
+    .lock-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(160deg, rgba(21, 25, 36, 0.94), rgba(11, 13, 19, 0.98));
+      border: 1px solid rgba(0, 240, 42, 0.28);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 240, 42, 0.07);
+      text-align: center;
+    }
+
+    .lock-card.shake {
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: rgba(0, 240, 42, 0.1);
+      border: 1px solid rgba(0, 240, 42, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+    }
+
+    .lock-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 2.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .pin-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px 48px 14px 16px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-align: center;
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .pin-input:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px rgba(0, 240, 42, 0.16);
+    }
+
+    .pin-eye {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 6px;
+    }
+
+    .lock-error {
+      min-height: 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--coral);
+      margin-bottom: 12px;
+    }
+
+    .lock-hint {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: rgba(245, 242, 235, 0.45);
+    }
+
+    .lock-hint code {
+      color: var(--yellow);
+      background: rgba(255, 230, 0, 0.1);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #050a06;
+      font-weight: 800;
+    }
+
+    .btn-lime:hover {
+      background: #2bff4f;
+      box-shadow: 0 6px 22px rgba(0, 240, 42, 0.28);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: #080808;
+      font-weight: 800;
+    }
+
+    .btn-yellow:hover {
+      background: #fff04d;
+      box-shadow: 0 6px 20px rgba(255, 230, 0, 0.25);
+    }
+
+    .btn-danger {
+      background: rgba(255, 85, 117, 0.12);
+      border-color: rgba(255, 85, 117, 0.35);
+      color: #ff8098;
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 85, 117, 0.24);
+      border-color: var(--coral);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      border-radius: 8px;
+    }
+
+    .btn-block { width: 100%; padding: 13px 18px; font-size: 13.5px; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 84px;
+      line-height: 1.5;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(61, 119, 255, 0.18);
+    }
+
+    /* ================= APP SHELL ================= */
+    .app-shell {
+      display: none;
+      min-height: 100dvh;
+    }
+
+    .app-shell.is-open {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      background: rgba(12, 15, 22, 0.94);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .sb-brand {
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sb-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .sb-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-tab {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .nav-tab.is-active {
+      background: rgba(0, 240, 42, 0.11);
+      border-color: rgba(0, 240, 42, 0.35);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nav-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .nav-tab.is-active .nav-count {
+      background: var(--lime);
+      color: #050a06;
+    }
+
+    .sb-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+    }
+
+    .mode-pill.is-live {
+      color: #a8ffb8;
+      border-color: rgba(0, 240, 42, 0.25);
+      background: rgba(0, 240, 42, 0.07);
+    }
+
+    /* Main Workspace */
+    .main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 26px;
+      background: rgba(7, 8, 11, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .page-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .dirty-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--yellow);
+      background: rgba(255, 230, 0, 0.12);
+      border: 1px solid rgba(255, 230, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dirty-badge.is-dirty { display: inline-flex; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .content {
+      padding: 24px 26px 48px;
+      max-width: 1180px;
+      width: 100%;
+    }
+
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(160deg, rgba(21, 25, 36, 0.85), rgba(12, 14, 21, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 2rem;
+      line-height: 1.05;
+      margin-top: 6px;
+    }
+
+    .kpi-val.lime { color: var(--lime); }
+    .kpi-val.blue { color: #7aa8ff; }
+    .kpi-val.yellow { color: var(--yellow); }
+
+    /* Section Card */
+    .card {
+      background: linear-gradient(160deg, rgba(21, 25, 36, 0.85), rgba(12, 14, 21, 0.94));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* ================= PROJECTS LIST ================= */
+    .projects-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      max-width: 320px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .proj-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .proj-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .proj-banner {
+      padding: 16px 18px;
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .proj-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proj-num {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 2px solid #080808;
+      letter-spacing: 0.04em;
+    }
+
+    .proj-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #080808;
+      border: 2px solid #080808;
+    }
+
+    .proj-banner-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .proj-banner-sub {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    .proj-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .proj-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tag.em-on {
+      background: rgba(0, 240, 42, 0.12);
+      border-color: rgba(0, 240, 42, 0.35);
+      color: var(--lime);
+    }
+
+    .proj-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .proj-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= HERO PREVIEW ================= */
+    .hero-mini-preview {
+      background: var(--cream);
+      color: #270f03;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+      border: 2px solid rgba(255, 233, 207, 0.25);
+    }
+
+    .hero-mini-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-mini-badge {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 205, 0, 0.18);
+      border: 1px solid rgba(16, 205, 0, 0.4);
+      color: #0e9f00;
+    }
+
+    .hero-mini-h1 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #270f03;
+      margin-bottom: 12px;
+    }
+
+    .hero-mini-p {
+      font-size: 13px;
+      max-width: 46ch;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: #3d2111;
+    }
+
+    /* ================= MODAL EDITOR ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 5, 8, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #0e1118;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(14, 17, 24, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .modal-body {
+      padding: 20px 22px 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .preview-sticky {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .live-card-preview {
+      border-radius: 20px;
+      border: 3px solid #080808;
+      box-shadow: 6px 6px 0 #080808;
+      padding: 20px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .live-card-preview h3 {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .live-card-preview .sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .live-card-preview .desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      margin-top: 8px;
+      opacity: 0.92;
+    }
+
+    .live-card-preview .preview-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .live-card-preview .preview-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 2px solid #080808;
+      background: #fffdf9;
+      color: #080808;
+      box-shadow: 2px 2px 0 #080808;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.is-active {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 2px rgba(0, 240, 42, 0.45);
+    }
+
+    .stack-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .stack-chip.is-on {
+      background: rgba(61, 119, 255, 0.22);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(0, 240, 42, 0.06);
+      border: 1px solid rgba(0, 240, 42, 0.22);
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--lime);
+      cursor: pointer;
+    }
+
+    .modal-foot {
+      position: sticky;
+      bottom: 0;
+      background: rgba(14, 17, 24, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Awards & Services rows */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row-editor {
+      display: grid;
+      grid-template-columns: 70px 1fr 160px auto;
+      gap: 10px;
+      align-items: end;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 500;
+      background: #10151c;
+      border: 1px solid rgba(0, 240, 42, 0.45);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast.is-show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.is-error {
+      border-color: rgba(255, 85, 117, 0.65);
+      color: #ffb3c1;
+    }
+
+    /* ================= MOBILE & TABLET RESPONSIVE ================= */
+    .mobile-tabs {
+      display: none;
+    }
+
+    @media screen and (max-width: 960px) {
+      .app-shell.is-open {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .topbar {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+      }
+
+      .page-title {
+        font-size: 1.3rem;
+      }
+
+      .mobile-tabs {
+        display: flex;
+        gap: 6px;
+        padding: 10px 14px;
+        background: rgba(12, 15, 22, 0.94);
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mobile-tabs .nav-tab {
+        width: auto;
+        padding: 8px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .content {
+        padding: 16px 14px 40px;
+      }
+
+      .kpi-grid,
+      .proj-grid,
+      .form-grid-2,
+      .form-grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-sticky {
+        position: static;
+        order: -1;
+      }
+
+      .row-editor {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PIN LOGIN GATE ================= -->
+  <main class="lock-screen" id="lock-screen">
+    <form class="lock-card" id="lock-form">
+      <div class="lock-badge"><span class="pulse-dot"></span> Portfolio CMS</div>
+      <h1 class="lock-title">Admin Dashboard</h1>
+      <p class="lock-sub">Enter your admin PIN to manage Projects, Hero copy, Services, Awards, and Contact links.</p>
+
+      <div class="pin-input-wrap">
+        <input type="password" id="pin-input" class="pin-input" placeholder="••••" autocomplete="current-password" required autofocus>
+        <button type="button" class="pin-eye" id="pin-toggle-vis" aria-label="Show or hide PIN">Show</button>
+      </div>
+
+      <div class="lock-error" id="lock-error"></div>
+
+      <button type="submit" class="btn btn-lime btn-block" id="unlock-btn">Unlock Dashboard →</button>
+
+      <p class="lock-hint">Private local admin • Excluded from public deployment</p>
+      <div style="margin-top: 16px;">
+        <a href="index.html" class="btn btn-sm">← Back to Portfolio</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- ================= ADMIN WORKSPACE ================= -->
+  <div class="app-shell" id="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="sb-brand">
+          <div class="sb-title">Portfolio Admin</div>
+          <div class="sb-sub"><span class="pulse-dot"></span> V. S. Buvanesh Raj</div>
+        </div>
+
+        <nav class="sb-nav" style="margin-top: 14px;" aria-label="Admin sections">
+          <button type="button" class="nav-tab is-active" data-tab="projects">
+            <span>Projects Manager</span>
+            <span class="nav-count" id="count-projects">5</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="hero">
+            <span>Hero &amp; Profile</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="services">
+            <span>Services</span>
+            <span class="nav-count" id="count-services">5</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="awards">
+            <span>Awards &amp; Wins</span>
+            <span class="nav-count" id="count-awards">3</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="contact">
+            <span>Contact &amp; Links</span>
+          </button>
+          <button type="button" class="nav-tab" data-tab="settings">
+            <span>Sync &amp; Security</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-footer">
+        <div class="mode-pill" id="server-mode-pill">
+          <span class="pulse-dot"></span>
+          <span id="server-mode-text">Checking server...</span>
+        </div>
+        <a href="index.html" target="_blank" class="btn">View Live Portfolio ↗</a>
+        <button type="button" class="btn btn-danger" id="logout-btn">Lock Admin</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbar-title">Projects Manager</h1>
+          <span class="dirty-badge" id="dirty-badge">● Unsaved Changes</span>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" target="_blank" class="btn btn-sm">Live Site ↗</a>
+          <button type="button" class="btn btn-lime btn-sm" id="save-all-btn">Save Changes</button>
+        </div>
+      </header>
+
+      <!-- Mobile Tab Navigation -->
+      <div class="mobile-tabs" aria-label="Mobile admin navigation">
+        <button type="button" class="nav-tab is-active" data-tab="projects">Projects</button>
+        <button type="button" class="nav-tab" data-tab="hero">Hero</button>
+        <button type="button" class="nav-tab" data-tab="services">Services</button>
+        <button type="button" class="nav-tab" data-tab="awards">Awards</button>
+        <button type="button" class="nav-tab" data-tab="contact">Contact</button>
+        <button type="button" class="nav-tab" data-tab="settings">Sync &amp; PIN</button>
+      </div>
+
+      <div class="content">
+        <!-- ========== TAB 1: PROJECTS ========== -->
+        <section class="panel is-active" id="panel-projects">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Projects</div>
+              <div class="kpi-val lime" id="kpi-total-projects">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">In Engineer Mode</div>
+              <div class="kpi-val blue" id="kpi-em-projects">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tech Stack Tags</div>
+              <div class="kpi-val yellow" id="kpi-total-tags">0</div>
+            </div>
+          </div>
+
+          <div class="projects-toolbar">
+            <input type="search" id="project-search" class="input search-input" placeholder="Search projects by name, category, or tag...">
+            <button type="button" class="btn btn-yellow" id="add-project-btn">+ Add New Project</button>
+          </div>
+
+          <div class="proj-grid" id="projects-grid"></div>
+        </section>
+
+        <!-- ========== TAB 2: HERO & PROFILE ========== -->
+        <section class="panel" id="panel-hero">
+          <div class="hero-mini-preview">
+            <div class="hero-mini-nav">
+              <span id="prev-brand">V. S. BUVANESH RAJ</span>
+              <span class="hero-mini-badge" id="prev-badge">AI/ML &amp; FULL STACK</span>
+            </div>
+            <div class="hero-mini-h1">
+              <div id="prev-h1-l1">CRAFTING RESILIENT</div>
+              <div id="prev-h1-l2">AI &amp; WEB SOFTWARE.</div>
+            </div>
+            <p class="hero-mini-p" id="prev-subtext"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Navbar &amp; Hero Copy</h2></div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="hero-brand">Navbar Brand Name</label>
+                <input type="text" id="hero-brand" class="input">
+              </div>
+              <div class="field">
+                <label for="hero-role">Navbar Role Badge</label>
+                <input type="text" id="hero-role" class="input">
+              </div>
+              <div class="field">
+                <label for="hero-l1">Hero Headline — Line 1</label>
+                <input type="text" id="hero-l1" class="input">
+              </div>
+              <div class="field">
+                <label for="hero-l2">Hero Headline — Line 2</label>
+                <input type="text" id="hero-l2" class="input">
+              </div>
+            </div>
+            <div class="field" style="margin-top: 14px;">
+              <label for="hero-sub">Hero Subtext (3-line summary)</label>
+              <textarea id="hero-sub" class="textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Engineer Mode Power Core Stats &amp; Credentials</h2></div>
+            <div class="form-grid-3" id="hero-stats-editor"></div>
+            <div class="form-grid-2" style="margin-top: 14px;">
+              <div class="field">
+                <label for="hero-edu">Education Footer Line</label>
+                <input type="text" id="hero-edu" class="input">
+              </div>
+              <div class="field">
+                <label for="hero-certs">Certifications Pill</label>
+                <input type="text" id="hero-certs" class="input">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 3: SERVICES ========== -->
+        <section class="panel" id="panel-services">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Service Cards (5 Illustrated Cards)</h2>
+              <span style="font-size: 12px; color: var(--muted);">Edits update the animated Services section live</span>
+            </div>
+            <div class="list-stack" id="services-list"></div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 4: AWARDS ========== -->
+        <section class="panel" id="panel-awards">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Recognition &amp; Achievements</h2>
+              <button type="button" class="btn btn-yellow btn-sm" id="add-award-btn">+ Add Award</button>
+            </div>
+            <div class="list-stack" id="awards-list"></div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 5: CONTACT ========== -->
+        <section class="panel" id="panel-contact">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Contact &amp; Social Cards</h2></div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" class="input">
+              </div>
+              <div class="field">
+                <label for="contact-phone">Phone Number</label>
+                <input type="text" id="contact-phone" class="input">
+              </div>
+              <div class="field">
+                <label for="contact-li-label">LinkedIn Display Handle</label>
+                <input type="text" id="contact-li-label" class="input">
+              </div>
+              <div class="field">
+                <label for="contact-li-url">LinkedIn Profile URL</label>
+                <input type="url" id="contact-li-url" class="input">
+              </div>
+              <div class="field">
+                <label for="contact-gh-label">GitHub Display Handle</label>
+                <input type="text" id="contact-gh-label" class="input">
+              </div>
+              <div class="field">
+                <label for="contact-gh-url">GitHub Profile URL</label>
+                <input type="url" id="contact-gh-url" class="input">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TAB 6: SYNC & SECURITY ========== -->
+        <section class="panel" id="panel-settings">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">Direct Publish to Live GitHub Pages (Private &amp; Mobile-Ready)</h2>
+              <span class="tag em-on" id="gh-status-pill" style="display:none;">● GitHub Connected</span>
+            </div>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px;">
+              Keep <code style="color: var(--lime);">admin.html</code> completely private (never deployed to your public website). Paste a GitHub <strong>Fine-Grained Personal Access Token</strong> (scoped only to <code style="color: var(--yellow);">Contents: Read &amp; Write</code> on your portfolio repo). The token stays privately in this device's browser—never in your repo.
+            </p>
+            <div class="form-grid-3" style="margin-bottom: 12px;">
+              <div class="field">
+                <label for="gh-owner">GitHub Username</label>
+                <input type="text" id="gh-owner" class="input" value="buvanesh080606">
+              </div>
+              <div class="field">
+                <label for="gh-repo">Repository</label>
+                <input type="text" id="gh-repo" class="input" value="portfolio">
+              </div>
+              <div class="field">
+                <label for="gh-branch">Branch</label>
+                <input type="text" id="gh-branch" class="input" value="main">
+              </div>
+            </div>
+            <div class="field" style="margin-bottom: 14px;">
+              <label for="gh-token">Private GitHub Token (stored only on this device)</label>
+              <input type="password" id="gh-token" class="input" placeholder="github_pat_...">
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn" id="save-gh-cfg-btn">Save Token on This Device</button>
+              <button type="button" class="btn btn-lime" id="publish-gh-btn">Publish Live to GitHub Pages ↑</button>
+              <button type="button" class="btn btn-danger" id="clear-gh-cfg-btn">Forget Token</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Local Backup &amp; JSON Export</h2></div>
+            <p style="font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px;">
+              When running locally with <code style="color: var(--lime);">python server.py</code>, clicking <strong>Save Changes</strong> writes directly to <code style="color: var(--yellow);">data/portfolio-data.json</code> (with automatic backup). <code style="color: var(--lime);">admin.html</code> and <code style="color: var(--lime);">server.py</code> are in <code style="color: var(--yellow);">.gitignore</code> so visitors can never access them on your deployed site.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" class="btn btn-yellow" id="export-json-btn">Download portfolio-data.json</button>
+              <label class="btn" style="cursor: pointer;">
+                Import JSON File
+                <input type="file" id="import-json-input" accept="application/json" style="display: none;">
+              </label>
+              <button type="button" class="btn btn-danger" id="clear-draft-btn">Clear Browser Draft Cache</button>
+            </div>
+            <p id="last-updated-note" style="margin-top: 14px; font-size: 12px; color: var(--muted);"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title">Change Admin PIN</h2></div>
+            <form id="change-pin-form" class="form-grid-3" style="align-items: end;">
+              <div class="field">
+                <label for="cur-pin">Current PIN</label>
+                <input type="password" id="cur-pin" class="input" required>
+              </div>
+              <div class="field">
+                <label for="new-pin">New PIN (min 4 chars)</label>
+                <input type="password" id="new-pin" class="input" minlength="4" required>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-lime btn-block">Update PIN</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROJECT EDITOR MODAL ================= -->
+  <div class="modal-backdrop" id="proj-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title">
+      <div class="modal-head">
+        <h2 class="modal-title" id="proj-modal-title">Edit Project</h2>
+        <button type="button" class="btn btn-sm" id="close-proj-modal">✕ Close</button>
+      </div>
+
+      <div class="modal-body">
+        <form class="modal-form" id="proj-form">
+          <input type="hidden" id="pm-index">
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pm-title">Project Title</label>
+              <input type="text" id="pm-title" class="input" required placeholder="e.g. NeuralFlow AI">
+            </div>
+            <div class="field">
+              <label for="pm-category">Category Badge</label>
+              <input type="text" id="pm-category" class="input" required placeholder="e.g. AI & ML Application">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pm-subtitle">Subtitle / Tagline</label>
+            <input type="text" id="pm-subtitle" class="input" required placeholder="One-line system summary">
+          </div>
+
+          <div class="field">
+            <label for="pm-desc">Full Description (Selected Projects Card)</label>
+            <textarea id="pm-desc" class="textarea" required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pm-tags">Tech Stack Tags (comma-separated)</label>
+            <input type="text" id="pm-tags" class="input" placeholder="Next.js, Python, FastAPI, PostgreSQL">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pm-url">GitHub / Live URL</label>
+              <input type="url" id="pm-url" class="input" placeholder="https://github.com/buvanesh080606/...">
+            </div>
+            <div class="field">
+              <label for="pm-btn-label">Button Label</label>
+              <input type="text" id="pm-btn-label" class="input" placeholder="View GitHub">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Card Theme Preset</label>
+            <div class="swatch-row" id="pm-swatches"></div>
+          </div>
+
+          <div class="field">
+            <label for="pm-gradient">Custom CSS Gradient</label>
+            <input type="text" id="pm-gradient" class="input">
+          </div>
+
+          <!-- Engineer Mode Integration -->
+          <div class="toggle-row">
+            <div>
+              <div style="font-size: 12.5px; font-weight: 700; color: #fff;">Feature in Engineer Mode</div>
+              <div style="font-size: 11px; color: var(--muted);">Show in the hero Shipped Systems live stack tracer (up to 4 featured)</div>
+            </div>
+            <input type="checkbox" id="pm-em-featured">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pm-em-type">Engineer Mode Short Badge</label>
+              <input type="text" id="pm-em-type" class="input" placeholder="e.g. AI & ML">
+            </div>
+            <div class="field">
+              <label for="pm-pipeline">Architecture Flow (comma-separated)</label>
+              <input type="text" id="pm-pipeline" class="input" placeholder="Next.js UI, FastAPI ML, PostgreSQL">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pm-em-summary">Engineer Mode Compact Summary</label>
+            <input type="text" id="pm-em-summary" class="input" placeholder="Crisp 1-sentence summary for dark bento card">
+          </div>
+
+          <div class="field">
+            <label>Connected Tech Matrix Nodes (lights up on hover)</label>
+            <div class="stack-chip-grid" id="pm-stack-chips"></div>
+          </div>
+        </form>
+
+        <!-- Live Card Preview -->
+        <div class="preview-sticky">
+          <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);">Live Card Preview</div>
+          <div class="live-card-preview" id="pm-live-card">
+            <div class="proj-banner-top">
+              <span class="proj-num" id="pm-prev-num">01</span>
+              <span class="proj-cat" id="pm-prev-cat">Web Application</span>
+            </div>
+            <div>
+              <h3 id="pm-prev-title">Project Title</h3>
+              <div class="sub" id="pm-prev-sub">Project subtitle goes here</div>
+              <p class="desc" id="pm-prev-desc">Project description preview...</p>
+            </div>
+            <div class="preview-tags" id="pm-prev-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" id="cancel-proj-modal">Cancel</button>
+        <button type="button" class="btn btn-lime" id="save-proj-modal">Apply Project Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "vbr_portfolio_data_override";
+      const SESSION_PIN_KEY = "vbr_admin_pin";
+      const DEFAULT_PIN_HASH = "7ba6de8b74a1751302131909116affb1ef205843f654190346be26ee8a9177da";
+
+      const THEME_PRESETS = [
+        { name: "Solar Gold", gradient: "linear-gradient(135deg, #ffe600 0%, #ffb703 100%)", textColor: "#080808", titleColor: "#080808", numBg: "#080808", numColor: "#ffe600" },
+        { name: "Midnight Cobalt", gradient: "linear-gradient(135deg, #0b132b 0%, #1d4ed8 100%)", textColor: "#ffffff", titleColor: "#ffe600", numBg: "#ffe600", numColor: "#080808" },
+        { name: "Crimson AI", gradient: "linear-gradient(135deg, #ff5575 0%, #9f1239 100%)", textColor: "#ffffff", titleColor: "#ffe600", numBg: "#ffe600", numColor: "#080808" },
+        { name: "Emerald Ops", gradient: "linear-gradient(135deg, #064e3b 0%, #0284c7 100%)", textColor: "#ffffff", titleColor: "#ffe600", numBg: "#ffe600", numColor: "#080808" },
+        { name: "Deep Ocean", gradient: "linear-gradient(135deg, #031926 0%, #0077b6 55%, #00b4d8 100%)", textColor: "#ffffff", titleColor: "#ffe600", numBg: "#ffe600", numColor: "#080808" },
+        { name: "Electric Violet", gradient: "linear-gradient(135deg, #2e1065 0%, #7c3aed 100%)", textColor: "#ffffff", titleColor: "#ffe600", numBg: "#ffe600", numColor: "#080808" },
+        { name: "Obsidian Lime", gradient: "linear-gradient(135deg, #090d10 0%, #14532d 100%)", textColor: "#ffffff", titleColor: "#00F02A", numBg: "#00F02A", numColor: "#080808" }
+      ];
+
+      const STACK_KEYS = [
+        ["react", "React.js"],
+        ["nextjs", "Next.js"],
+        ["typescript", "TypeScript"],
+        ["tailwind", "Tailwind"],
+        ["python", "Python"],
+        ["fastapi", "FastAPI"],
+        ["django", "Django"],
+        ["nodejs", "Node.js"],
+        ["postgresql", "PostgreSQL"],
+        ["mongodb", "MongoDB"],
+        ["flutter", "Flutter"],
+        ["firebase", "Firebase"]
+      ];
+
+      const TAB_TITLES = {
+        projects: "Projects Manager",
+        hero: "Hero & Profile",
+        services: "Services Manager",
+        awards: "Awards & Credentials",
+        contact: "Contact & Social Links",
+        settings: "Sync, Backup & Security"
+      };
+
+      let state = null;
+      let isLocalServer = false;
+      let currentPin = "";
+      let isDirty = false;
+      let activeTheme = THEME_PRESETS[1];
+      let modalStackSet = new Set();
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+      let toastTimer;
+      const showToast = (msg, isError = false) => {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.classList.toggle("is-error", isError);
+        el.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-show"), 3200);
+      };
+
+      const setDirty = (dirty) => {
+        isDirty = dirty;
+        $("#dirty-badge").classList.toggle("is-dirty", dirty);
+      };
+
+      const sha256Hex = async (str) => {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+        }
+        return "";
+      };
+
+      const loadInitialData = async () => {
+        try {
+          const healthRes = await fetch("/api/health", { cache: "no-store" });
+          isLocalServer = healthRes.ok;
+        } catch {
+          isLocalServer = false;
+        }
+
+        const pill = $("#server-mode-pill");
+        const pillText = $("#server-mode-text");
+        if (isLocalServer) {
+          pill.classList.add("is-live");
+          pillText.textContent = "Local JSON Sync Active";
+        } else {
+          pill.classList.remove("is-live");
+          pillText.textContent = "Static Preview Mode";
+        }
+
+        let loaded = null;
+        if (isLocalServer) {
+          const res = await fetch("/api/portfolio", { cache: "no-store" });
+          if (res.ok) loaded = await res.json();
+        }
+        if (!loaded) {
+          const draft = localStorage.getItem(STORAGE_KEY);
+          if (draft) {
+            try { loaded = JSON.parse(draft); } catch {}
+          }
+        }
+        if (!loaded) {
+          try {
+            const res = await fetch("./data/portfolio-data.json", { cache: "no-store" });
+            if (res.ok) loaded = await res.json();
+          } catch {}
+        }
+        if (!loaded) {
+          // Standalone private admin fallback: prefer zero-cache GitHub Contents API if token is saved, else raw GitHub
+          try {
+            const ghCfg = JSON.parse(localStorage.getItem("vbr_gh_publish_cfg") || "{}");
+            const owner = ghCfg.owner || "buvanesh080606";
+            const repo = ghCfg.repo || "portfolio";
+            const branch = ghCfg.branch || "main";
+            if (ghCfg.token) {
+              const apiRes = await fetch(
+                `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/portfolio-data.json?ref=${encodeURIComponent(branch)}`,
+                {
+                  cache: "no-store",
+                  headers: {
+                    Accept: "application/vnd.github+json",
+                    Authorization: `Bearer ${ghCfg.token}`,
+                    "X-GitHub-Api-Version": "2022-11-28"
+                  }
+                }
+              );
+              if (apiRes.ok) {
+                const apiJson = await apiRes.json();
+                if (apiJson.content) {
+                  const bin = atob(apiJson.content.replace(/\n/g, ""));
+                  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+                  loaded = JSON.parse(new TextDecoder().decode(bytes));
+                }
+              }
+            }
+            if (!loaded) {
+              const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/data/portfolio-data.json?t=${Date.now()}`;
+              const res = await fetch(rawUrl, { cache: "no-store" });
+              if (res.ok) loaded = await res.json();
+            }
+          } catch {}
+        }
+
+        // Update Live Site links automatically when running standalone outside localhost
+        if (!isLocalServer && !location.hostname.includes("localhost") && !location.hostname.startsWith("192.168.")) {
+          const liveUrl = "https://buvanesh080606.github.io/portfolio/";
+          $$("a[href='index.html']").forEach((a) => { a.href = liveUrl; });
+        }
+
+        state = loaded || { meta: { adminPinHash: DEFAULT_PIN_HASH }, hero: {}, projects: [], services: [], awards: [], contact: {} };
+        return state;
+      };
+
+      const verifyPin = async (pin) => {
+        const clean = (pin || "").trim();
+        if (!clean) return false;
+        if (isLocalServer) {
+          const res = await fetch("/api/verify-pin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin: clean })
+          });
+          return res.ok;
+        }
+        const expected = state?.meta?.adminPinHash || DEFAULT_PIN_HASH;
+        const hashed = await sha256Hex(clean);
+        return hashed === expected;
+      };
+
+      const unlockApp = (pin) => {
+        currentPin = pin;
+        sessionStorage.setItem(SESSION_PIN_KEY, pin);
+        $("#lock-screen").style.display = "none";
+        $("#app-shell").classList.add("is-open");
+        renderAll();
+      };
+
+      const lockApp = () => {
+        currentPin = "";
+        sessionStorage.removeItem(SESSION_PIN_KEY);
+        $("#app-shell").classList.remove("is-open");
+        $("#lock-screen").style.display = "flex";
+        $("#pin-input").value = "";
+        $("#pin-input").focus();
+      };
+
+      /* ================= SAVE PIPELINE ================= */
+      const persistState = async (silent = false) => {
+        state.meta = state.meta || {};
+        state.meta.updatedAt = new Date().toISOString();
+
+        if (isLocalServer) {
+          const res = await fetch("/api/portfolio", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Pin": currentPin
+            },
+            body: JSON.stringify(state)
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showToast(body.error || "Failed to save to server", true);
+            return false;
+          }
+          state.meta.updatedAt = body.updatedAt || state.meta.updatedAt;
+          localStorage.removeItem(STORAGE_KEY);
+          setDirty(false);
+          updateMetaNote();
+          if (!silent) showToast("Saved permanently to data/portfolio-data.json");
+          return true;
+        } else {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          setDirty(false);
+          updateMetaNote();
+          if (!silent) showToast("Saved to browser preview (export JSON to push to GitHub)");
+          return true;
+        }
+      };
+
+      const updateMetaNote = () => {
+        const ts = state?.meta?.updatedAt;
+        $("#last-updated-note").textContent = ts
+          ? `Last saved: ${new Date(ts).toLocaleString()}`
+          : "Not saved yet.";
+      };
+
+      /* ================= RENDER: PROJECTS ================= */
+      const renderProjects = () => {
+        const query = ($("#project-search").value || "").trim().toLowerCase();
+        const projects = state.projects || [];
+        const emCount = projects.filter((p) => p.featuredInEngineerMode).length;
+        const uniqueTags = new Set(projects.flatMap((p) => p.tags || []));
+
+        $("#count-projects").textContent = projects.length;
+        $("#kpi-total-projects").textContent = projects.length;
+        $("#kpi-em-projects").textContent = emCount;
+        $("#kpi-total-tags").textContent = uniqueTags.size;
+
+        const grid = $("#projects-grid");
+        grid.innerHTML = "";
+
+        const filtered = projects
+          .map((p, index) => ({ p, index }))
+          .filter(({ p }) => {
+            if (!query) return true;
+            const hay = `${p.title} ${p.subtitle} ${p.category} ${(p.tags || []).join(" ")}`.toLowerCase();
+            return hay.includes(query);
+          });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">No matching projects found.</div>`;
+          return;
+        }
+
+        filtered.forEach(({ p, index }) => {
+          const numStr = String(index + 1).padStart(2, "0");
+          const card = document.createElement("article");
+          card.className = "proj-item";
+          card.innerHTML = `
+            <div class="proj-banner" style="background:${p.gradient};color:${p.textColor || '#ffffff'};">
+              <div class="proj-banner-top">
+                <span class="proj-num" style="background:${p.numBg || '#ffe600'};color:${p.numColor || '#080808'};">${numStr}</span>
+                <span class="proj-cat">${escapeHtml(p.category || "Project")}</span>
+              </div>
+              <div>
+                <div class="proj-banner-title" style="color:${p.titleColor || '#ffe600'};">${escapeHtml(p.title)}</div>
+                <div class="proj-banner-sub">${escapeHtml(p.subtitle || "")}</div>
+              </div>
+            </div>
+            <div class="proj-body">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <p class="proj-desc">${escapeHtml(p.description || "")}</p>
+                <div class="tag-list">
+                  ${p.featuredInEngineerMode ? `<span class="tag em-on">● Engineer Mode</span>` : ""}
+                  ${(p.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+                </div>
+              </div>
+              <div class="proj-actions">
+                <div class="proj-actions-group">
+                  <button type="button" class="btn btn-sm" data-act="up" data-idx="${index}" ${index === 0 ? "disabled" : ""} title="Move Up">↑</button>
+                  <button type="button" class="btn btn-sm" data-act="down" data-idx="${index}" ${index === projects.length - 1 ? "disabled" : ""} title="Move Down">↓</button>
+                </div>
+                <div class="proj-actions-group">
+                  <button type="button" class="btn btn-sm" data-act="dup" data-idx="${index}">Duplicate</button>
+                  <button type="button" class="btn btn-sm btn-yellow" data-act="edit" data-idx="${index}">Edit</button>
+                  <button type="button" class="btn btn-sm btn-danger" data-act="del" data-idx="${index}">Delete</button>
+                </div>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      };
+
+      /* ================= PROJECT MODAL ================= */
+      const updateModalPreview = () => {
+        const idxVal = $("#pm-index").value;
+        const num = idxVal === "" ? state.projects.length + 1 : Number(idxVal) + 1;
+        const grad = $("#pm-gradient").value.trim() || activeTheme.gradient;
+        const card = $("#pm-live-card");
+
+        card.style.background = grad;
+        card.style.color = activeTheme.textColor;
+
+        const numEl = $("#pm-prev-num");
+        numEl.textContent = String(num).padStart(2, "0");
+        numEl.style.background = activeTheme.numBg;
+        numEl.style.color = activeTheme.numColor;
+
+        $("#pm-prev-cat").textContent = $("#pm-category").value.trim() || "Web Application";
+        const titleEl = $("#pm-prev-title");
+        titleEl.textContent = $("#pm-title").value.trim() || "Untitled Project";
+        titleEl.style.color = activeTheme.titleColor;
+
+        $("#pm-prev-sub").textContent = $("#pm-subtitle").value.trim() || "Short tagline";
+        $("#pm-prev-desc").textContent = $("#pm-desc").value.trim() || "Project overview...";
+
+        const tags = ($("#pm-tags").value || "").split(",").map((s) => s.trim()).filter(Boolean);
+        $("#pm-prev-tags").innerHTML = tags
+          .map((t) => `<span class="preview-tag">${escapeHtml(t)}</span>`)
+          .join("");
+      };
+
+      const openProjectModal = (index = null) => {
+        const isNew = index === null;
+        const p = isNew ? {
+          id: `proj_${Date.now()}`,
+          title: "",
+          shortTitle: "",
+          subtitle: "",
+          category: "Web Application",
+          emType: "Full-Stack",
+          description: "",
+          emSummary: "",
+          tags: ["React.js", "Python"],
+          githubUrl: "https://github.com/buvanesh080606",
+          buttonLabel: "View GitHub",
+          ...THEME_PRESETS[1],
+          featuredInEngineerMode: false,
+          pipeline: ["Frontend UI", "API Layer", "Database"],
+          stackKeys: ["react", "python"],
+          emTags: ["Production App"]
+        } : state.projects[index];
+
+        $("#proj-modal-title").textContent = isNew ? "Add New Project" : `Edit: ${p.title}`;
+        $("#pm-index").value = isNew ? "" : String(index);
+        $("#pm-title").value = p.title || "";
+        $("#pm-category").value = p.category || "";
+        $("#pm-subtitle").value = p.subtitle || "";
+        $("#pm-desc").value = p.description || "";
+        $("#pm-tags").value = (p.tags || []).join(", ");
+        $("#pm-url").value = p.githubUrl || "";
+        $("#pm-btn-label").value = p.buttonLabel || "View GitHub";
+        $("#pm-gradient").value = p.gradient || THEME_PRESETS[1].gradient;
+        $("#pm-em-featured").checked = Boolean(p.featuredInEngineerMode);
+        $("#pm-em-type").value = p.emType || "";
+        $("#pm-pipeline").value = (p.pipeline || []).join(", ");
+        $("#pm-em-summary").value = p.emSummary || "";
+
+        activeTheme = {
+          gradient: p.gradient || THEME_PRESETS[1].gradient,
+          textColor: p.textColor || "#ffffff",
+          titleColor: p.titleColor || "#ffe600",
+          numBg: p.numBg || "#ffe600",
+          numColor: p.numColor || "#080808"
+        };
+
+        // Render theme swatches
+        const swatchBox = $("#pm-swatches");
+        swatchBox.innerHTML = "";
+        THEME_PRESETS.forEach((preset) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "swatch" + (preset.gradient === activeTheme.gradient ? " is-active" : "");
+          btn.style.background = preset.gradient;
+          btn.title = preset.name;
+          btn.addEventListener("click", () => {
+            activeTheme = { ...preset };
+            $("#pm-gradient").value = preset.gradient;
+            $$("#pm-swatches .swatch").forEach((s) => s.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            updateModalPreview();
+          });
+          swatchBox.appendChild(btn);
+        });
+
+        // Render stack key chips
+        modalStackSet = new Set(p.stackKeys || []);
+        const chipsBox = $("#pm-stack-chips");
+        chipsBox.innerHTML = "";
+        STACK_KEYS.forEach(([key, label]) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stack-chip" + (modalStackSet.has(key) ? " is-on" : "");
+          btn.textContent = label;
+          btn.addEventListener("click", () => {
+            if (modalStackSet.has(key)) modalStackSet.delete(key);
+            else modalStackSet.add(key);
+            btn.classList.toggle("is-on", modalStackSet.has(key));
+          });
+          chipsBox.appendChild(btn);
+        });
+
+        updateModalPreview();
+        $("#proj-modal").classList.add("is-open");
+        $("#proj-modal").setAttribute("aria-hidden", "false");
+        $("#pm-title").focus();
+      };
+
+      const closeProjectModal = () => {
+        $("#proj-modal").classList.remove("is-open");
+        $("#proj-modal").setAttribute("aria-hidden", "true");
+      };
+
+      const applyProjectModal = async () => {
+        const title = $("#pm-title").value.trim();
+        if (!title) {
+          showToast("Project title is required", true);
+          return;
+        }
+        const idxStr = $("#pm-index").value;
+        const isNew = idxStr === "";
+        const existing = isNew ? {} : state.projects[Number(idxStr)];
+
+        const tags = ($("#pm-tags").value || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const pipeline = ($("#pm-pipeline").value || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const desc = $("#pm-desc").value.trim();
+
+        const updated = {
+          ...existing,
+          id: existing.id || title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || `proj_${Date.now()}`,
+          title,
+          shortTitle: title.length > 22 ? title.split(" ").slice(0, 2).join(" ") : title,
+          subtitle: $("#pm-subtitle").value.trim(),
+          category: $("#pm-category").value.trim() || "Web Application",
+          emType: $("#pm-em-type").value.trim() || "Full-Stack",
+          description: desc,
+          emSummary: $("#pm-em-summary").value.trim() || desc.slice(0, 110),
+          tags,
+          githubUrl: $("#pm-url").value.trim() || "https://github.com/buvanesh080606",
+          buttonLabel: $("#pm-btn-label").value.trim() || "View GitHub",
+          gradient: $("#pm-gradient").value.trim() || activeTheme.gradient,
+          textColor: activeTheme.textColor,
+          titleColor: activeTheme.titleColor,
+          numBg: activeTheme.numBg,
+          numColor: activeTheme.numColor,
+          featuredInEngineerMode: $("#pm-em-featured").checked,
+          pipeline: pipeline.length ? pipeline : ["Frontend", "Backend", "Database"],
+          stackKeys: [...modalStackSet],
+          emTags: tags.slice(0, 3)
+        };
+
+        if (isNew) {
+          state.projects.push(updated);
+        } else {
+          state.projects[Number(idxStr)] = updated;
+        }
+
+        closeProjectModal();
+        renderProjects();
+        setDirty(true);
+        await persistState();
+      };
+
+      /* ================= RENDER: HERO ================= */
+      const updateHeroPreview = () => {
+        $("#prev-brand").textContent = $("#hero-brand").value || "V. S. BUVANESH RAJ";
+        $("#prev-badge").textContent = $("#hero-role").value || "AI/ML & FULL STACK";
+        $("#prev-h1-l1").textContent = $("#hero-l1").value || "CRAFTING RESILIENT";
+        $("#prev-h1-l2").textContent = $("#hero-l2").value || "AI & WEB SOFTWARE.";
+        $("#prev-subtext").textContent = $("#hero-sub").value || "";
+      };
+
+      const renderHero = () => {
+        const h = state.hero || {};
+        $("#hero-brand").value = h.brandName || "";
+        $("#hero-role").value = h.roleBadge || "";
+        $("#hero-l1").value = h.headlineLine1 || "";
+        $("#hero-l2").value = h.headlineLine2 || "";
+        $("#hero-sub").value = h.subtext || "";
+        $("#hero-edu").value = h.eduLine || "";
+        $("#hero-certs").value = h.certsBadge || "";
+        updateHeroPreview();
+
+        const statsBox = $("#hero-stats-editor");
+        statsBox.innerHTML = "";
+        (h.stats || []).forEach((st, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "card";
+          wrap.style.marginBottom = "0";
+          wrap.style.padding = "12px";
+          wrap.innerHTML = `
+            <div class="field" style="margin-bottom:8px;">
+              <label>Stat ${idx + 1} Value</label>
+              <input type="text" class="input" data-stat-idx="${idx}" data-stat-field="value" value="${escapeAttr(st.value)}">
+            </div>
+            <div class="field">
+              <label>Stat ${idx + 1} Label</label>
+              <input type="text" class="input" data-stat-idx="${idx}" data-stat-field="label" value="${escapeAttr(st.label)}">
+            </div>
+          `;
+          statsBox.appendChild(wrap);
+        });
+      };
+
+      /* ================= RENDER: SERVICES ================= */
+      const renderServices = () => {
+        const list = state.services || [];
+        $("#count-services").textContent = list.length;
+        const box = $("#services-list");
+        box.innerHTML = "";
+
+        list.forEach((svc, idx) => {
+          const el = document.createElement("div");
+          el.className = "card";
+          el.style.marginBottom = "0";
+          el.style.padding = "14px";
+          el.innerHTML = `
+            <div class="form-grid-2">
+              <div class="field">
+                <label>Service #${idx + 1} Title</label>
+                <input type="text" class="input" data-svc-idx="${idx}" data-svc-field="title" value="${escapeAttr(svc.title)}">
+              </div>
+              <div class="field">
+                <label>Description</label>
+                <input type="text" class="input" data-svc-idx="${idx}" data-svc-field="description" value="${escapeAttr(svc.description)}">
+              </div>
+            </div>
+          `;
+          box.appendChild(el);
+        });
+      };
+
+      /* ================= RENDER: AWARDS ================= */
+      const renderAwards = () => {
+        const list = state.awards || [];
+        $("#count-awards").textContent = list.length;
+        const box = $("#awards-list");
+        box.innerHTML = "";
+
+        list.forEach((aw, idx) => {
+          const row = document.createElement("div");
+          row.className = "row-editor";
+          row.innerHTML = `
+            <div class="field">
+              <label>Icon</label>
+              <input type="text" class="input" style="text-align:center;" data-aw-idx="${idx}" data-aw-field="icon" value="${escapeAttr(aw.icon || '🏆')}">
+            </div>
+            <div class="field">
+              <label>Award / Event Title</label>
+              <input type="text" class="input" data-aw-idx="${idx}" data-aw-field="title" value="${escapeAttr(aw.title)}">
+            </div>
+            <div class="field">
+              <label>Badge</label>
+              <input type="text" class="input" data-aw-idx="${idx}" data-aw-field="badge" value="${escapeAttr(aw.badge)}">
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" data-aw-del="${idx}">Remove</button>
+          `;
+          box.appendChild(row);
+        });
+      };
+
+      /* ================= RENDER: CONTACT ================= */
+      const renderContact = () => {
+        const c = state.contact || {};
+        $("#contact-email").value = c.email || "";
+        $("#contact-phone").value = c.phone || "";
+        $("#contact-li-label").value = c.linkedinLabel || "";
+        $("#contact-li-url").value = c.linkedinUrl || "";
+        $("#contact-gh-label").value = c.githubLabel || "";
+        $("#contact-gh-url").value = c.githubUrl || "";
+      };
+
+      const renderAll = () => {
+        renderProjects();
+        renderHero();
+        renderServices();
+        renderAwards();
+        renderContact();
+        updateMetaNote();
+      };
+
+      const escapeHtml = (s) =>
+        String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      const escapeAttr = (s) => escapeHtml(s);
+
+      /* ================= EVENTS ================= */
+      const bindEvents = () => {
+        // PIN visibility toggle
+        $("#pin-toggle-vis").addEventListener("click", () => {
+          const inp = $("#pin-input");
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          $("#pin-toggle-vis").textContent = show ? "Hide" : "Show";
+        });
+
+        // Lock form submit
+        $("#lock-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const pin = $("#pin-input").value.trim();
+          $("#lock-error").textContent = "";
+          const ok = await verifyPin(pin);
+          if (ok) {
+            unlockApp(pin);
+          } else {
+            $("#lock-error").textContent = "Incorrect PIN. Try again.";
+            const card = $("#lock-form");
+            card.classList.remove("shake");
+            void card.offsetWidth;
+            card.classList.add("shake");
+          }
+        });
+
+        $("#logout-btn").addEventListener("click", lockApp);
+
+        // Tabs (desktop sidebar + mobile bar)
+        $$(".nav-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const target = tab.dataset.tab;
+            $$(".nav-tab").forEach((t) => t.classList.toggle("is-active", t.dataset.tab === target));
+            $$(".panel").forEach((p) => p.classList.toggle("is-active", p.id === `panel-${target}`));
+            $("#topbar-title").textContent = TAB_TITLES[target] || "Dashboard";
+          });
+        });
+
+        // Save All button
+        $("#save-all-btn").addEventListener("click", () => persistState());
+
+        // Projects search & add
+        $("#project-search").addEventListener("input", renderProjects);
+        $("#add-project-btn").addEventListener("click", () => openProjectModal(null));
+
+        // Project card action buttons
+        $("#projects-grid").addEventListener("click", async (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          const act = btn.dataset.act;
+          const idx = Number(btn.dataset.idx);
+
+          if (act === "edit") {
+            openProjectModal(idx);
+          } else if (act === "up" && idx > 0) {
+            [state.projects[idx - 1], state.projects[idx]] = [state.projects[idx], state.projects[idx - 1]];
+            renderProjects();
+            setDirty(true);
+            await persistState();
+          } else if (act === "down" && idx < state.projects.length - 1) {
+            [state.projects[idx + 1], state.projects[idx]] = [state.projects[idx], state.projects[idx + 1]];
+            renderProjects();
+            setDirty(true);
+            await persistState();
+          } else if (act === "dup") {
+            const copy = JSON.parse(JSON.stringify(state.projects[idx]));
+            copy.id = `${copy.id}_copy_${Date.now()}`;
+            copy.title = `${copy.title} (Copy)`;
+            copy.featuredInEngineerMode = false;
+            state.projects.splice(idx + 1, 0, copy);
+            renderProjects();
+            setDirty(true);
+            await persistState();
+          } else if (act === "del") {
+            const title = state.projects[idx]?.title || "this project";
+            if (!confirm(`Delete "${title}" from your portfolio?`)) return;
+            state.projects.splice(idx, 1);
+            renderProjects();
+            setDirty(true);
+            await persistState();
+          }
+        });
+
+        // Project modal listeners
+        ["#pm-title", "#pm-category", "#pm-subtitle", "#pm-desc", "#pm-tags", "#pm-gradient"].forEach((sel) => {
+          $(sel).addEventListener("input", updateModalPreview);
+        });
+        $("#close-proj-modal").addEventListener("click", closeProjectModal);
+        $("#cancel-proj-modal").addEventListener("click", closeProjectModal);
+        $("#save-proj-modal").addEventListener("click", applyProjectModal);
+        $("#proj-modal").addEventListener("click", (e) => {
+          if (e.target === $("#proj-modal")) closeProjectModal();
+        });
+
+        // Hero live bindings
+        const heroMap = [
+          ["#hero-brand", "brandName"],
+          ["#hero-role", "roleBadge"],
+          ["#hero-l1", "headlineLine1"],
+          ["#hero-l2", "headlineLine2"],
+          ["#hero-sub", "subtext"],
+          ["#hero-edu", "eduLine"],
+          ["#hero-certs", "certsBadge"]
+        ];
+        heroMap.forEach(([sel, key]) => {
+          $(sel).addEventListener("input", () => {
+            state.hero[key] = $(sel).value;
+            updateHeroPreview();
+            setDirty(true);
+          });
+        });
+
+        $("#hero-stats-editor").addEventListener("input", (e) => {
+          const inp = e.target.closest("[data-stat-idx]");
+          if (!inp) return;
+          state.hero.stats[Number(inp.dataset.statIdx)][inp.dataset.statField] = inp.value;
+          setDirty(true);
+        });
+
+        // Services bindings
+        $("#services-list").addEventListener("input", (e) => {
+          const inp = e.target.closest("[data-svc-idx]");
+          if (!inp) return;
+          state.services[Number(inp.dataset.svcIdx)][inp.dataset.svcField] = inp.value;
+          setDirty(true);
+        });
+
+        // Awards bindings
+        $("#add-award-btn").addEventListener("click", () => {
+          state.awards.push({ id: `aw_${Date.now()}`, icon: "🏆", title: "New Achievement", badge: "Winner" });
+          renderAwards();
+          setDirty(true);
+        });
+
+        $("#awards-list").addEventListener("input", (e) => {
+          const inp = e.target.closest("[data-aw-idx]");
+          if (!inp) return;
+          state.awards[Number(inp.dataset.awIdx)][inp.dataset.awField] = inp.value;
+          setDirty(true);
+        });
+
+        $("#awards-list").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-aw-del]");
+          if (!btn) return;
+          state.awards.splice(Number(btn.dataset.awDel), 1);
+          renderAwards();
+          setDirty(true);
+        });
+
+        // Contact bindings
+        const contactMap = [
+          ["#contact-email", "email"],
+          ["#contact-phone", "phone"],
+          ["#contact-li-label", "linkedinLabel"],
+          ["#contact-li-url", "linkedinUrl"],
+          ["#contact-gh-label", "githubLabel"],
+          ["#contact-gh-url", "githubUrl"]
+        ];
+        contactMap.forEach(([sel, key]) => {
+          $(sel).addEventListener("input", () => {
+            state.contact[key] = $(sel).value;
+            setDirty(true);
+          });
+        });
+
+        // Export JSON
+        $("#export-json-btn").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "portfolio-data.json";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("Downloaded portfolio-data.json");
+        });
+
+        // Import JSON
+        $("#import-json-input").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (!parsed.projects || !parsed.hero) throw new Error("Invalid portfolio-data.json structure");
+            state = parsed;
+            renderAll();
+            setDirty(true);
+            await persistState();
+            showToast("Imported and saved portfolio-data.json");
+          } catch (err) {
+            showToast(err.message || "Invalid JSON file", true);
+          }
+          e.target.value = "";
+        });
+
+        // Clear browser draft
+        $("#clear-draft-btn").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEY);
+          showToast("Cleared browser draft cache");
+        });
+
+        // GitHub Direct Publish (private device-only token -> pushes clean data/portfolio-data.json)
+        const GH_CFG_KEY = "vbr_gh_publish_cfg";
+        const loadGhCfg = () => {
+          try {
+            const cfg = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "{}");
+            if (cfg.owner) $("#gh-owner").value = cfg.owner;
+            if (cfg.repo) $("#gh-repo").value = cfg.repo;
+            if (cfg.branch) $("#gh-branch").value = cfg.branch;
+            if (cfg.token) $("#gh-token").value = cfg.token;
+            $("#gh-status-pill").style.display = cfg.token ? "inline-flex" : "none";
+            return cfg;
+          } catch {
+            return {};
+          }
+        };
+        loadGhCfg();
+
+        const toUtf8Base64 = (text) => {
+          const bytes = new TextEncoder().encode(text);
+          let binary = "";
+          bytes.forEach((b) => { binary += String.fromCharCode(b); });
+          return btoa(binary);
+        };
+
+        $("#save-gh-cfg-btn").addEventListener("click", () => {
+          const cfg = {
+            owner: $("#gh-owner").value.trim() || "buvanesh080606",
+            repo: $("#gh-repo").value.trim() || "portfolio",
+            branch: $("#gh-branch").value.trim() || "main",
+            token: $("#gh-token").value.trim()
+          };
+          if (!cfg.token) {
+            showToast("Paste your GitHub Fine-Grained Token first", true);
+            return;
+          }
+          localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg));
+          $("#gh-status-pill").style.display = "inline-flex";
+          showToast("GitHub token saved privately on this device");
+        });
+
+        $("#clear-gh-cfg-btn").addEventListener("click", () => {
+          localStorage.removeItem(GH_CFG_KEY);
+          $("#gh-token").value = "";
+          $("#gh-status-pill").style.display = "none";
+          showToast("Removed GitHub token from this device");
+        });
+
+        $("#publish-gh-btn").addEventListener("click", async () => {
+          const owner = $("#gh-owner").value.trim() || "buvanesh080606";
+          const repo = $("#gh-repo").value.trim() || "portfolio";
+          const branch = $("#gh-branch").value.trim() || "main";
+          const token = $("#gh-token").value.trim() || (loadGhCfg().token || "");
+          if (!token) {
+            showToast("Add and save your private GitHub token first", true);
+            return;
+          }
+
+          const btn = $("#publish-gh-btn");
+          btn.disabled = true;
+          btn.textContent = "Publishing...";
+          try {
+            // Strip any auth metadata before publishing publicly
+            const cleanPayload = JSON.parse(JSON.stringify(state));
+            cleanPayload.meta = cleanPayload.meta || {};
+            delete cleanPayload.meta.adminPinHash;
+            cleanPayload.meta.updatedAt = new Date().toISOString();
+
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/portfolio-data.json`;
+            const headers = {
+              Accept: "application/vnd.github+json",
+              Authorization: `Bearer ${token}`,
+              "X-GitHub-Api-Version": "2022-11-28"
+            };
+
+            let sha;
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            if (getRes.ok) {
+              const existing = await getRes.json();
+              sha = existing.sha;
+            }
+
+            const putRes = await fetch(apiUrl, {
+              method: "PUT",
+              headers: { ...headers, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                message: "Update portfolio content via private Admin CMS",
+                content: toUtf8Base64(JSON.stringify(cleanPayload, null, 2) + "\n"),
+                branch,
+                ...(sha ? { sha } : {})
+              })
+            });
+
+            if (!putRes.ok) {
+              const err = await putRes.json().catch(() => ({}));
+              throw new Error(err.message || `GitHub API error (${putRes.status})`);
+            }
+
+            if (isLocalServer) await persistState(true);
+            setDirty(false);
+            showToast("Published live to GitHub! Site updates in ~30 seconds.");
+          } catch (err) {
+            showToast(err.message || "Failed to publish to GitHub", true);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Publish Live to GitHub Pages ↑";
+          }
+        });
+
+        // Change PIN
+        $("#change-pin-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const cur = $("#cur-pin").value.trim();
+          const next = $("#new-pin").value.trim();
+          if (next.length < 4) {
+            showToast("New PIN must be at least 4 characters", true);
+            return;
+          }
+          if (isLocalServer) {
+            const res = await fetch("/api/change-pin", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ currentPin: cur, newPin: next })
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              showToast(body.error || "Could not update PIN", true);
+              return;
+            }
+            const nextHash = await sha256Hex(next);
+            if (nextHash) state.meta.adminPinHash = nextHash;
+            currentPin = next;
+            sessionStorage.setItem(SESSION_PIN_KEY, next);
+            $("#cur-pin").value = "";
+            $("#new-pin").value = "";
+            showToast("Admin PIN updated permanently!");
+          } else {
+            const ok = await verifyPin(cur);
+            if (!ok) {
+              showToast("Current PIN is incorrect", true);
+              return;
+            }
+            state.meta.adminPinHash = await sha256Hex(next);
+            currentPin = next;
+            sessionStorage.setItem(SESSION_PIN_KEY, next);
+            await persistState(true);
+            $("#cur-pin").value = "";
+            $("#new-pin").value = "";
+            showToast("PIN updated in browser draft (export JSON to save)");
+          }
+        });
+
+        // Ctrl+S shortcut
+        window.addEventListener("keydown", (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && currentPin) {
+            e.preventDefault();
+            persistState();
+          }
+          if (e.key === "Escape" && $("#proj-modal").classList.contains("is-open")) {
+            closeProjectModal();
+          }
+        });
+      };
+
+      const boot = async () => {
+        await loadInitialData();
+        bindEvents();
+        const savedPin = sessionStorage.getItem(SESSION_PIN_KEY);
+        if (savedPin && (await verifyPin(savedPin))) {
+          unlockApp(savedPin);
+        }
+      };
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

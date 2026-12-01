@@ -1,0 +1,9 @@
+{
+  "name": "Portfolio Admin",
+  "short_name": "Admin",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
+  "description": "Private Portfolio CMS Console"
+}
